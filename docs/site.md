@@ -24,19 +24,18 @@ files as-is).
 ## Editing
 
 - **No templates.** Each page has its own copy of the header and footer. When
-  you change one, change all seven HTML files.
+  you change one, change it in `index.html` and `404.html` here, and in the
+  pages under `docs/` in the Tern repository.
 - **Two headers.** The Purlieus header is on the home and 404 pages. Pages
   under `/tern/` use Tern's header, with Purlieus as a small parent link and
   Tern's icon and favicon.
 - **Root-relative links** (`/styles.css`, `/tern/privacy/`), so the site only
   works at the root of a domain.
 - **Wording.** The Purlieus introduction is the owner's own. Wording about
-  Tern comes from `docs/store-listing.md` in the Tern repository; update it
-  here when the listing changes.
-- **Legal pages** are copies of `docs/index.html`, `docs/delete-account.html`
-  and `docs/delete-data.html` in the Tern repository, with only the header,
-  footer, styles and links changed. Keep the two in step until the Tern copies
-  are retired (see below).
+  Tern comes from `docs/store-listing.md` in the Tern repository; update the
+  pages when the listing changes.
+- **Tern's pages** (everything under `tern/`) are synced from the Tern
+  repository, so edit them there. See [hosting](hosting.md#terns-pages).
 - **Store buttons** on `/tern/` say "coming soon". The `TODO(owner)` comments
   next to them hold the real links to swap in once Tern is live.
 

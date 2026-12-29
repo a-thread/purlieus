@@ -1,0 +1,58 @@
+name: Sync Tern pages
+
+# tern/ is a copy of the web pages in a-thread/tern's docs/ folder: everything
+# there except Markdown. See docs/hosting.md.
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write # commit the copy
+  pages: write # ask for a deploy
+
+concurrency:
+  group: sync-tern
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      # a-thread/tern is public, so the workflow's own token can read it.
+      - uses: actions/checkout@v7
+        with:
+          repository: a-thread/tern
+          ref: main
+          path: .tern-source
+          sparse-checkout: docs
+
+      - name: Replace tern/
+        run: |
+          # A moved or emptied source must not take the live legal pages down.
+          for page in index privacy/index support/index delete-account/index delete-data/index join/index; do
+            if [ ! -s ".tern-source/docs/$page.html" ]; then
+              echo "::error::docs/$page.html is missing from a-thread/tern; tern/ is unchanged."
+              exit 1
+            fi
+          done
+          rsync -a --delete --delete-excluded --prune-empty-dirs --exclude='*.md' .tern-source/docs/ tern/
+
+      - name: Commit and deploy if anything changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add --all tern
+          if git diff --cached --quiet; then
+            echo "tern/ already matches the source."
+            exit 0
+          fi
+          source_commit=$(git -C .tern-source rev-parse --short HEAD)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "chore: syncing Tern's pages from a-thread/tern@$source_commit"
+          git push
+          # A push made with the workflow's token does not start a Pages build.
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

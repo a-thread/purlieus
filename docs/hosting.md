@@ -21,12 +21,31 @@ Where the site is served from, its DNS and email records, and how Tern's pages g
 
 ## Tern's pages
 
-`tern/` is a copy of the web pages in the Tern repository's `docs/` folder. Edit
-them there, then copy them here; this site does not update on its own.
+`tern/` is a copy of the web pages in the Tern repository's `docs/` folder:
+everything there except Markdown files. Edit the pages there, not here; the next
+sync overwrites anything changed in `tern/`.
+
+The [Sync Tern pages](../.github/workflows/sync-tern.yml) workflow replaces
+`tern/` from Tern's `main` every hour, commits only when something changed, and
+then asks Pages to deploy. It needs no secrets, because Tern is public. To sync
+at once, run it from the Actions tab or:
+
+```powershell
+gh workflow run sync-tern.yml --repo a-thread/purlieus
+```
+
+- GitHub can start scheduled runs late, and turns the schedule off after 60 days
+  without activity in this repository. It emails first; turn it back on from the
+  Actions tab.
+- If Tern's repository becomes private, the workflow will need a token that can
+  read it.
+- The workflow stops without touching `tern/` if one of the main pages is
+  missing from the source. If a page moves, update the list in the workflow.
 
 This repository must not be named `a-thread.github.io`. Under that name the
 domain also applies to every other project site on the account.
 
 Tern's own GitHub Pages serves the originals at
-`https://a-thread.github.io/tern/`. Installed copies of the app and the store
-listings use `https://purlieus.dev/tern/...`.
+`https://a-thread.github.io/tern/`, without styles, because the pages ask for
+this site's `/styles.css`. Installed copies of the app and the store listings use
+`https://purlieus.dev/tern/...`.
