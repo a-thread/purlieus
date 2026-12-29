@@ -1,10 +1,9 @@
 name: Sync Tern pages
 
 # tern/ is a copy of the web pages in a-thread/tern's docs/ folder: everything
-# there except Markdown. See docs/hosting.md.
+# there except Markdown. Tern starts this when those pages change. See
+# docs/hosting.md.
 on:
-  schedule:
-    - cron: '17 * * * *'
   workflow_dispatch:
 
 permissions:
