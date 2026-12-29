@@ -1,6 +1,6 @@
 # Hosting
 
-Where the site is served from, its DNS and email records, and the plan for moving Tern's old URLs here.
+Where the site is served from, its DNS and email records, and how Tern's pages get here.
 
 ## GitHub Pages and DNS
 
@@ -19,19 +19,14 @@ Where the site is served from, its DNS and email records, and the plan for movin
   the Microsoft `TXT` on `@`, `_dmarc`, and the Lync/SIP records) must stay as
   they are.
 
-## Moving Tern's old URLs here
+## Tern's pages
 
-Installed copies of Tern and its first store listings link to
-`https://a-thread.github.io/tern/`. Those addresses must keep working, so the
-Tern repository should replace its pages with redirects:
+`tern/` is a copy of the web pages in the Tern repository's `docs/` folder. Edit
+them there, then copy them here; this site does not update on its own.
 
-| Old                                                   | New                                         |
-| ----------------------------------------------------- | ------------------------------------------- |
-| `https://a-thread.github.io/tern/`                    | `https://purlieus.dev/tern/privacy/`        |
-| `https://a-thread.github.io/tern/delete-account.html` | `https://purlieus.dev/tern/delete-account/` |
-| `https://a-thread.github.io/tern/delete-data.html`    | `https://purlieus.dev/tern/delete-data/`    |
+This repository must not be named `a-thread.github.io`. Under that name the
+domain also applies to every other project site on the account.
 
-GitHub Pages has no server-side redirects, so each old page becomes a small
-page with `<meta http-equiv="refresh">`, a `<link rel="canonical">` and a
-plain link to the new address. Then point the app and store listings at
-`purlieus.dev` directly.
+Tern's own GitHub Pages serves the originals at
+`https://a-thread.github.io/tern/`. Installed copies of the app and the store
+listings use `https://purlieus.dev/tern/...`.

@@ -8,5 +8,5 @@ Live at <https://purlieus.dev> on GitHub Pages. Pushing to `main` deploys.
 To preview locally, run `npx serve .` and open the address it prints.
 
 More detail is in [`docs/`](docs/): [the site](docs/site.md) (pages, editing,
-design) and [hosting](docs/hosting.md) (GitHub Pages, DNS, email, Tern's old
-URLs).
+design) and [hosting](docs/hosting.md) (GitHub Pages, DNS, email, Tern's
+pages).

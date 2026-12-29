@@ -6,11 +6,19 @@
     <title>Tern privacy policy</title>
     <meta name="theme-color" content="#f5f3ee" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#181a1c" media="(prefers-color-scheme: dark)" />
-    <link rel="icon" type="image/png" sizes="64x64" href="/assets/img/favicon-64.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/tern/assets/img/favicon-64.png" />
+    <link rel="apple-touch-icon" href="/tern/apple-touch-icon.png" />
+    <link rel="alternate" hreflang="en" href="https://purlieus.dev/tern/privacy/" />
+    <link rel="alternate" hreflang="es" href="https://purlieus.dev/tern/privacy/es/" />
+    <link rel="alternate" hreflang="pt" href="https://purlieus.dev/tern/privacy/pt/" />
+    <link rel="alternate" hreflang="x-default" href="https://purlieus.dev/tern/privacy/" />
     <link rel="preload" href="/assets/fonts/Fraunces_600SemiBold.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="preload" href="/assets/fonts/Manrope_400Regular.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="stylesheet" href="/styles.css" />
+    <style>
+      .lang-switch { margin: 0 0 1.25rem; font-size: 0.88rem; color: var(--text-muted); }
+      .lang-switch a[aria-current] { color: var(--text); font-weight: 700; text-decoration: none; }
+    </style>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -20,7 +28,7 @@
           <a class="crumb__parent" href="/">Purlieus</a>
           <span class="crumb__sep" aria-hidden="true">/</span>
           <a class="crumb__app" href="/tern/">
-            <img class="crumb__icon" src="/assets/img/tern-icon.png" width="28" height="28" alt="" />
+            <img class="crumb__icon" src="/tern/assets/img/tern-icon.png" width="28" height="28" alt="" />
             <span>Tern</span>
           </a>
         </nav>
@@ -37,8 +45,13 @@
 
     <div class="doc-page">
     <main id="main" class="doc">
+      <nav class="lang-switch" aria-label="Language">
+        <a href="/tern/privacy/" hreflang="en" aria-current="page">English</a> &middot;
+        <a href="/tern/privacy/es/" hreflang="es" lang="es">Español</a> &middot;
+        <a href="/tern/privacy/pt/" hreflang="pt" lang="pt">Português</a>
+      </nav>
       <h1>Tern privacy policy</h1>
-      <p class="updated">Last updated: 11/26/2026</p>
+      <p class="updated">Last updated: 12/27/2026</p>
 
       <p>
         Tern is a personal health tracker for steps, food and weight, made by
@@ -58,12 +71,14 @@
         </li>
         <li>
           your food log (what you log, the meal, and its nutrition values), any
-          meals you mark as &ldquo;nothing today&rdquo;, and the meals you save
-          (named groups of foods),
+          meals you mark as &ldquo;nothing today&rdquo;, the meals you save
+          (named groups of foods), and the foods you add for a barcode (the
+          barcode number and what you entered),
         </li>
         <li>
           if you track weight: your weigh-ins (stored in pounds, shown in pounds
-          or kilograms as you choose), and a goal weight if you set one,
+          or kilograms as you choose), days you mark as not weighing in, and a
+          goal weight if you set one,
         </li>
         <li>
           your waypoints, rest days and settings (goals, units, reminder times),
@@ -82,14 +97,33 @@
           of two scores from 1 to 10 (mood and stress),
         </li>
         <li>
+          if you choose to track digestion: each bowel movement you log (a
+          score from 1 to 5 and a time). It earns nothing and is shown only to
+          you,
+        </li>
+        <li>
+          if you track sleep: each night you log or rate by hand (when you went
+          to bed and woke up, and a score from 1 to 5). Nights read from your
+          health app are not stored,
+        </li>
+        <li>
           if you choose after-meal check-ins: how full you were and how you felt
           (each a score from 1 to 5), and a short note if you write one,
         </li>
         <li>
-          if you track movement: the activities you log (the kind, minutes, how
-          hard it felt, and a distance if you give one),
+          if you track movement: the activities you log (the kind, minutes or
+          steps you enter by hand, how hard it felt, and a distance if you give
+          one),
         </li>
-        <li>a note on a day, if you write one.</li>
+        <li>a note on a day, if you write one,</li>
+        <li>
+          with an account: whether it has Tern Plus, and when you agreed to keep
+          your log on Tern's server,
+        </li>
+        <li>
+          if you join a <a href="#ternaries">ternary</a>: your name and choices
+          there, what you send, and anyone you block or anything you report.
+        </li>
       </ul>
 
       <h2>Where it's kept</h2>
@@ -97,11 +131,12 @@
         <strong>Without an account</strong>, everything stays on your phone, in
         Tern's own storage. Your phone encrypts it, and it's included in your
         phone's backup (Google on Android, iCloud on iPhone) if you have backups
-        on. Nothing is sent to Purlieus.
+        on. None of it is sent to Purlieus.
       </p>
       <p>
-        <strong>With Tern Plus</strong>, an account keeps your log on every
-        phone you sign in to. Before anything is uploaded, Tern asks for your
+        <strong>With Tern Plus</strong>, you can buy it without an account, and
+        your log stays on your phone. An account keeps your log on every phone
+        you sign in to. Before anything is uploaded, Tern asks for your
         explicit consent to keep this health data on its server, and nothing is
         uploaded unless you agree. It is stored with Supabase, a hosted
         database, encrypted in transit and at rest, and protected so that no
@@ -129,28 +164,95 @@
           your log.
         </li>
         <li>
-          <strong>RevenueCat</strong> checks your Tern Plus purchase with the App
-          Store or Google Play. It receives your account ID and purchase
-          status, not your log.
+          <strong>RevenueCat</strong> checks purchases (Tern Plus and tips) with
+          the App Store or Google Play. Tern contacts it when it opens, with or
+          without an account. Without one, RevenueCat knows you only by a random
+          ID it makes on your phone; once you sign in, it receives your account
+          ID, and a purchase made before then moves to your account. It receives
+          your purchases and their status, details such as your phone's system
+          and Tern's version, and, as with any web request, your IP address. It
+          doesn't receive your name, email or log.
         </li>
         <li>
           <strong>Open Food Facts</strong> and <strong>USDA FoodData
           Central</strong> receive the text you search for or the barcode you
           scan (see <a href="#food">Food information</a>).
         </li>
+        <li>
+          <strong>Resend</strong> sends Tern's emails. For account emails, such
+          as confirming your address or resetting your password, it receives
+          your email address, your first name and the email itself. It also
+          emails us the reports made in a ternary: who reported, the name or
+          meal they reported (with its foods), who it belongs to, and the
+          ternary's name.
+        </li>
+        <li>
+          <strong>Expo</strong> provides app updates. When Tern opens, with or
+          without an account, it asks Expo whether there's a newer version. Expo
+          receives your IP address, whether the phone is Android or iPhone,
+          which version of Tern it has, a random ID for that install and, if
+          Tern failed to start last time, the error. It doesn't receive your log
+          or your account.
+        </li>
+        <li>
+          <strong>Sentry</strong> receives a report when Tern crashes or hits an
+          unexpected error, with or without an account: what failed and where in
+          Tern's code, the app's version, and details of your phone such as its
+          model and system version. It isn't given your name, email, account or
+          log, what you searched for, or a record of what you did in the app.
+          Tern removes web addresses, email addresses, numbers and quoted text
+          from the error messages it handles; a crash in the phone's own system
+          code is sent as the system describes it. As with any web request,
+          Sentry can see your IP address.
+          Sentry keeps reports for up to 90 days. Purlieus relies on its legitimate
+          interest in keeping Tern working.
+        </li>
       </ul>
 
-      <h2>Steps, workouts and your health app</h2>
+      <h2>Steps, workouts, sleep and your health app</h2>
       <p>
         If you connect Health Connect on Android or Apple Health on iPhone, Tern
         reads your <strong>step counts</strong> and, if you leave workouts on,
-        your <strong>workouts</strong> (their type, start and length), and only
-        to show your steps, your streak, your daily goal and your movement.
+        your <strong>workouts</strong> (their type, start and length), and, if
+        you leave sleep on, your <strong>sleep</strong> (when each stretch of a
+        night started and ended, and its stage, such as light or deep sleep,
+        and which app or device recorded it), and only to show your steps, your
+        streak, your daily goal, your movement and your nights.
         This is read on your device. Tern does not upload it, does not write
         anything back to your health app, and does not use it for advertising or
         share it with anyone. You can remove Tern's access at any time in Health
         Connect (Android) or Settings &gt; Health &gt; Data Access &amp; Devices
         &gt; Tern (iPhone), and everything you have logged stays.
+      </p>
+
+      <h2 id="ternaries">Ternaries (friends, with Tern Plus)</h2>
+      <p>
+        If you start or join a ternary, a small invite-only group of friends,
+        the other members can see only:
+      </p>
+      <ul>
+        <li>the name you gave the ternary, and the bird you chose to fly as;</li>
+        <li>
+          that you showed up today (that you earned any waypoint), unless you
+          turn on <strong>Fly privately</strong>;
+        </li>
+        <li>that you're resting, only if you turn on sharing that;</li>
+        <li>the fish, postcards and meals you choose to send.</li>
+      </ul>
+      <p>
+        A shared meal is one of your saved meals: its name and the names of its
+        foods. If it's a recipe (a meal that makes more than one serving), its
+        amounts and how many servings it makes go too, so friends can save it to
+        their own meals; its nutrition goes with it, to work out once a friend
+        saves it, but Tern never shows it to them in the ternary. A meal you
+        saved from your log holds what you ate, so it never shares amounts, and
+        nothing says how much of a recipe you ate. A postcard names a stop your own bird
+        has reached, never a date, a total or your pace. Nobody in a ternary
+        sees your food log, weight, steps, mood, streak or how far your own bird
+        has flown. Leaving a ternary, deleting your data or deleting your
+        account removes what you sent and the fish sent to you; when the last
+        member leaves, the ternary is deleted. Reports of a member or a meal come
+        to us and are read by a person.
       </p>
 
       <h2>Notifications</h2>
@@ -191,7 +293,7 @@
         </li>
         <li>
           <strong>Delete my data</strong>: erase your food log, saved meals,
-          weigh-ins, water, medication and mood history, waypoints, rest days and settings. Your
+          weigh-ins, water, movement, medication and mood history, waypoints, rest days and settings. Your
           login is kept.
           <a href="/tern/delete-data/">How to delete your data</a>.
         </li>
@@ -223,8 +325,9 @@
           to.
         </li>
         <li>
-          <strong>How it's collected</strong>: from what you enter, and steps
-          and workouts read from your phone's health app if you connect it.
+          <strong>How it's collected</strong>: from what you enter, and steps,
+          workouts and sleep read from your phone's health app if you connect
+          it.
         </li>
         <li>
           <strong>Who it's shared with</strong>: only the service providers
@@ -232,8 +335,8 @@
           used for advertising.
         </li>
         <li>
-          <strong>Consent</strong>: nothing leaves your phone for Tern's server
-          until you agree, and you can withdraw that in Settings.
+          <strong>Consent</strong>: none of your log leaves your phone for Tern's server
+          until you agree, and you can withdraw that in Settings. Crash reports are separate: they go to Sentry, as described under <a href="#others">Who else handles it</a>.
         </li>
         <li>
           <strong>Your rights</strong>: export it, delete it, or withdraw
@@ -246,11 +349,16 @@
       <p>
         Nutrition information for packaged foods comes from Open Food Facts,
         used under the Open Database License, and for everyday foods from USDA
-        FoodData Central (public domain). When you search for a food or scan a
-        barcode, the search text or barcode number is sent to these public
-        databases so it can be looked up. Nothing else about you or your account
-        is sent with it, though, as with any web request, the services can see
-        your IP address.
+        FoodData Central (public domain). When you scan a barcode or search
+        packaged foods, the barcode number or search text is sent to Open Food
+        Facts. Without Tern Plus, a food search that finds nothing on your phone
+        is sent there too, to see whether packaged foods match. A search for everyday foods goes to Tern's server (Supabase),
+        which asks USDA and keeps the search text and USDA's answer for up to 90
+        days so it needn't ask again, with nothing that says who searched. If
+        Tern's server can't be reached, your phone may ask USDA directly.
+        Nothing else about you or your account is sent with a search, though, as
+        with any web request, these services can see your IP address. This
+        applies with or without an account.
       </p>
 
       <h2>Camera</h2>
