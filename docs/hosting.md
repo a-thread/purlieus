@@ -26,17 +26,17 @@ everything there except Markdown files. Edit the pages there, not here; the next
 sync overwrites anything changed in `tern/`.
 
 The [Sync Tern pages](../.github/workflows/sync-tern.yml) workflow replaces
-`tern/` from Tern's `main` every hour, commits only when something changed, and
-then asks Pages to deploy. It needs no secrets, because Tern is public. To sync
-at once, run it from the Actions tab or:
+`tern/` from Tern's `main`, commits only when something changed, and then asks
+Pages to deploy. Tern's `Publish pages` workflow starts it when a page changes on
+`main`, using the `PURLIEUS_SYNC_TOKEN` secret held in the Tern repository. To
+sync by hand, run it from the Actions tab or:
 
 ```powershell
 gh workflow run sync-tern.yml --repo a-thread/purlieus
 ```
 
-- GitHub can start scheduled runs late, and turns the schedule off after 60 days
-  without activity in this repository. It emails first; turn it back on from the
-  Actions tab.
+- Nothing runs on a schedule. If Tern's workflow fails, for example because the
+  token expired, `tern/` stays as it was until the next successful run.
 - If Tern's repository becomes private, the workflow will need a token that can
   read it.
 - The workflow stops without touching `tern/` if one of the main pages is
